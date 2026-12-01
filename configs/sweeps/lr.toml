@@ -1,0 +1,19 @@
+# Optimizer x peak learning rate on the parameter-matched model, 1B tokens, one seed.
+# Selection stays dense for the whole run: a switch to learned sparse selection after 5% of
+# steps left the indexer copying a still-structureless attention and it never recovered
+# (runs/early-switch-sweep). These runs double as the selection-free baselines, and their
+# snapshots show when the indexer's ranking matures, which sets the dense fraction of the 4B runs.
+base = "configs/param_matched.toml"
+prefix = "sweep-lr"
+
+[shared]
+max_tokens = 1_000_000_000
+"model.dense_warmup_frac" = 1.0
+
+[gpus]            # nvidia-smi index -> micro_batch for that card
+0 = 2             # RTX 3090, 24 GB
+1 = 2             # RTX 5080, 16 GB; param_matched peaks at 10.4 GB at micro_batch 2
+
+[[grid]]
+"optim.name" = ["adamw", "muon"]
+"optim.lr" = [3e-4, 6e-4, 1.2e-3, 2.4e-3]

@@ -1,0 +1,20 @@
+{
+  "final_val_loss": 2.9046874231979496,
+  "final_val_loss_stderr": 0.008494634122271551,
+  "final_val_n_tokens": 3997696,
+  "final_val_dense_selection": false,
+  "best_val_loss": 2.9046874231979496,
+  "steps": 7629,
+  "tokens": 3999793152,
+  "train_time_s": 265131.47148586484,
+  "mean_tokens_per_s": 15086.074578714222,
+  "steady_tokens_per_s": 12793.562998946869,
+  "steady_gpu": "NVIDIA GeForce RTX 3090",
+  "steady_micro_batch": 1,
+  "val_by_variant": {
+    "passes1": 3.0535160857634467,
+    "passes2": 2.9256174173511442,
+    "passes3": 2.9046874231979496,
+    "passes4": 2.903802250008114
+  }
+}

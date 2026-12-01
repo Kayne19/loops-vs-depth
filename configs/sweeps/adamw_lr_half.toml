@@ -1,0 +1,20 @@
+# Stage 2 of the hyperparameter study: hold Muon at its best stage-1 rate (2.4e-3, final val
+# 3.193, best of the designed grid) and move only the AdamW-side rate, which drives the tied
+# embeddings, routers, indexers and 1D parameters. Stage 1 left it tied to the shared rate.
+# Half here, double in adamw_lr_double.toml. The two arms live in separate specs because the
+# cards free up hours apart: the 3090 takes this one first, the 5080 the other when the
+# stage-1 edge extension (lr_ext.toml) finishes.
+base = "configs/param_matched.toml"
+prefix = "sweep-adamw-lr"
+
+[shared]
+max_tokens = 1_000_000_000
+"model.dense_warmup_frac" = 1.0
+"optim.name" = "muon"
+"optim.lr" = 2.4e-3
+
+[gpus]
+0 = 2             # RTX 3090, 24 GB
+
+[[grid]]
+"optim.adamw_lr" = [1.2e-3]

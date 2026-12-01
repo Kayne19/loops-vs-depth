@@ -1,0 +1,11 @@
+# Grouped recurrence with a random pass count per pair of training sequences: 4 dense prelude + 8 MoE/selection core blocks run 1-4 times + 2 dense coda.
+# pass_weights[k-1] is the share of sequences that run k passes: 10% one, 15% two, 40% three, 35% four, so a step averages exactly 3 passes.
+# Evaluation runs n_passes (3); after the last step the final checkpoint is also evaluated at each of 1-4 passes.
+# Training settings come from the defaults in lm/config.py, shared by every config.
+#   uv run python -m lm.train configs/grouped_random.toml seed=1 run_name='"grouped-random-s1"'
+run_name = "grouped-random"
+data_dir = "data/fineweb-edu"
+
+[model]
+name = "recurrent"
+pass_weights = [0.10, 0.15, 0.40, 0.35]

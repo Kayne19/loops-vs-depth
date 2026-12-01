@@ -1,0 +1,2 @@
+{"start_step": 0, "gpu": "NVIDIA GeForce RTX 3090", "micro_batch": 1, "compile": true, "started": "2026-11-19T09:28:00"}
+{"start_step": 5500, "gpu": "NVIDIA GeForce RTX 3090", "micro_batch": 1, "compile": true, "started": "2026-11-23T11:32:22"}

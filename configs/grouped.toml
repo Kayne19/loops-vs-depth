@@ -1,0 +1,8 @@
+# Grouped recurrence (the default layout): 4 dense prelude + 8 MoE/selection core blocks run 3 times + 2 dense coda.
+# Training settings come from the defaults in lm/config.py, shared by every config.
+#   uv run python -m lm.train configs/grouped.toml seed=1 run_name='"grouped-s1"'
+run_name = "grouped"
+data_dir = "data/fineweb-edu"
+
+[model]
+name = "recurrent"

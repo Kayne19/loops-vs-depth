@@ -1,0 +1,11 @@
+# Bonus ablation, FLOP-matched: 4 dense prelude + 24 unique MoE/selection core blocks + 2 dense coda, no loops.
+# Deeper instead of looped: the same compute per token as grouped.toml with 2.3x the unique parameters.
+# Training settings come from the defaults in lm/config.py, shared by every config.
+#   uv run python -m lm.train configs/flop_matched.toml seed=1 run_name='"flop-matched-s1"'
+run_name = "flop-matched"
+data_dir = "data/fineweb-edu"
+
+[model]
+name = "recurrent"
+n_core = 24
+n_passes = 1

@@ -1,0 +1,21 @@
+{
+  "dataset": "fineweb-edu",
+  "hf_id": "HuggingFaceFW/fineweb-edu",
+  "hf_config": "sample-10BT",
+  "hf_revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+  "license": "ODC-By 1.0",
+  "split_rule": "blake2b(id) % 1000: <5 val, <10 test, rest train",
+  "tokenizer": "gpt2",
+  "vocab_size": 50257,
+  "dtype": "uint16",
+  "tokens": {
+    "test": 20740585,
+    "train": 4000317468,
+    "val": 19844636
+  },
+  "documents": {
+    "test": 19874,
+    "train": 3907035,
+    "val": 19587
+  }
+}

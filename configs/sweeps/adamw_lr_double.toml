@@ -1,0 +1,16 @@
+# Stage 2, second arm: AdamW-side rate at double the shared Muon rate. See adamw_lr_half.toml
+# for the design and why the arms are split across two specs. Pinned to the 5080.
+base = "configs/param_matched.toml"
+prefix = "sweep-adamw-lr"
+
+[shared]
+max_tokens = 1_000_000_000
+"model.dense_warmup_frac" = 1.0
+"optim.name" = "muon"
+"optim.lr" = 2.4e-3
+
+[gpus]
+1 = 2             # RTX 5080, 16 GB
+
+[[grid]]
+"optim.adamw_lr" = [4.8e-3]

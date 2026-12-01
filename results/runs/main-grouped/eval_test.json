@@ -1,0 +1,9 @@
+{
+  "split": "test",
+  "step": 7629,
+  "test_perplexity": 17.920801454503145,
+  "test_loss": 2.885962130570308,
+  "test_loss_stderr": 0.0038552429765981128,
+  "test_n_tokens": 20733952,
+  "test_dense_selection": false
+}

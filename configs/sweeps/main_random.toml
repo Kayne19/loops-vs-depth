@@ -1,0 +1,23 @@
+# 4B-token run of grouped with a random pass count per pair of sequences (configs/grouped_random.toml:
+# 1-4 passes at 10/15/40/35%, 3.0 on average), on the same settings as main-grouped in main_3090.toml,
+# so its val at 3 passes compares directly with main-grouped's 2.890 and its val_by_variant shows
+# how the model does at 1, 2 and 4 passes.
+# micro_batch is 1, not main-grouped's 2: at 2 the 4-pass micro-batches ran out of the 3090's 24 GB
+# on step 2. At 1 the peak is 12.2 GB at 17.5k tok/s. The step does not depend on micro_batch
+# (README, Batch size across GPUs); step 1 logged loss 11.0026 at both settings.
+base = "configs/grouped_random.toml"
+prefix = "main-random"
+
+[shared]
+max_tokens = 4_000_000_000
+"model.dense_warmup_frac" = 0.5
+"optim.name" = "muon"
+"optim.lr" = 2.4e-3
+"optim.adamw_lr" = 4.8e-3
+"optim.index_lr" = 3e-4
+
+[gpus]
+0 = 1             # RTX 3090, 24 GB
+
+[[grid]]
+"model.placement" = ["grouped"]

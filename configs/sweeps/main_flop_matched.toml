@@ -1,0 +1,21 @@
+# Main 4B-token run of the FLOP-matched no-loop baseline (24 unique core blocks) on the RTX 5080,
+# after main_param_matched.toml. Same optimizer and dense/sparse split as main_3090.toml; see
+# that file for where the settings come from. micro_batch 1 because a 4-step probe at 2 ran out
+# of the card's 16 GB (24 core blocks triple the core activations). The other three runs use 2;
+# the step's data is the same either way, only the per-micro-batch aux terms differ.
+base = "configs/flop_matched.toml"
+prefix = "main"
+
+[shared]
+max_tokens = 4_000_000_000
+"model.dense_warmup_frac" = 0.5
+"optim.name" = "muon"
+"optim.lr" = 2.4e-3
+"optim.adamw_lr" = 4.8e-3
+"optim.index_lr" = 3e-4
+
+[gpus]
+1 = 1             # RTX 5080, 16 GB; see the header
+
+[[grid]]
+run_name = ["flop-matched"]

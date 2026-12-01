@@ -1,0 +1,10 @@
+# Parameter-matched baseline: 4 dense prelude + 8 MoE/selection core blocks run once + 2 dense coda, no loops.
+# Same unique parameters as grouped.toml, about 60% of the compute per token.
+# Training settings come from the defaults in lm/config.py, shared by every config.
+#   uv run python -m lm.train configs/param_matched.toml seed=1 run_name='"param-matched-s1"'
+run_name = "param-matched"
+data_dir = "data/fineweb-edu"
+
+[model]
+name = "recurrent"
+n_passes = 1

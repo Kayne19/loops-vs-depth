@@ -1,0 +1,22 @@
+# Main 4B-token runs for the RTX 3090: the two looped architectures, grouped then two_groups,
+# one after the other on the card. Optimizer settings come from the hyperparameter study
+# (configs/sweeps/lr.toml, lr_ext.toml, adamw_lr_*.toml): Muon at 2.4e-3 beat AdamW at every
+# rate and tied its own one-doubling extension. The chunk indexer gets its own 3e-4, the rate
+# that stayed alive in both sweeps (its ReLU died at the AdamW-side rate; see OptimConfig.index_lr).
+# The 5080 runs the two no-loop baselines from main_param_matched.toml and main_flop_matched.toml.
+base = "configs/grouped.toml"
+prefix = "main"
+
+[shared]
+max_tokens = 4_000_000_000
+"model.dense_warmup_frac" = 0.5
+"optim.name" = "muon"
+"optim.lr" = 2.4e-3
+"optim.adamw_lr" = 4.8e-3    # stage 2: doubling the AdamW-side rate won by 0.013, above the measured seed gap
+"optim.index_lr" = 3e-4
+
+[gpus]
+0 = 2             # RTX 3090, 24 GB
+
+[[grid]]
+"model.placement" = ["grouped", "two_groups"]

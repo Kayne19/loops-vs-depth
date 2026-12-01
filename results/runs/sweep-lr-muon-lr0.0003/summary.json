@@ -1,0 +1,9 @@
+{
+  "final_val_loss": 3.50620168349782,
+  "best_val_loss": 3.50620168349782,
+  "steps": 1907,
+  "tokens": 999817216,
+  "train_time_s": 19171.6343697501,
+  "mean_tokens_per_s": 52150.859791983006,
+  "final_val_loss_as_trained": 3.536056381024298
+}

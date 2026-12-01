@@ -1,0 +1,19 @@
+# Second seed of the stage-1 winner (Muon 2.4e-3, final val 3.193 at seed 0) for a measured
+# noise floor. Every stage-2 margin so far sits inside the assumed 0.03 tie band, so the band
+# needs a number behind it before it decides the 4B AdamW-side rate. Fills the 3090's idle
+# gap between the stage-2 half arm finishing and the double arm finishing on the 5080.
+# The prefix is the seed-0 run's name, so this run lands beside it as -seed1.
+base = "configs/param_matched.toml"
+prefix = "sweep-lr-muon-lr0.0024"
+
+[shared]
+max_tokens = 1_000_000_000
+"model.dense_warmup_frac" = 1.0
+"optim.name" = "muon"
+"optim.lr" = 2.4e-3
+
+[gpus]
+0 = 2             # RTX 3090, 24 GB
+
+[[grid]]
+seed = [1]

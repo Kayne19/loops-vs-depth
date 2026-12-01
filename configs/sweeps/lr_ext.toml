@@ -1,0 +1,17 @@
+# Edge extension of the stage-1 sweep: Muon led at every doubling up to the top of the grid
+# (2.4e-3 ahead of 1.2e-3 by 0.04 nats at matched steps), so one more doubling tells whether
+# the optimum sits at the edge or beyond it. Same prefix as lr.toml so the run sits beside
+# the others; pinned to the 5080, which frees up first.
+base = "configs/param_matched.toml"
+prefix = "sweep-lr"
+
+[shared]
+max_tokens = 1_000_000_000
+"model.dense_warmup_frac" = 1.0
+
+[gpus]
+1 = 2             # RTX 5080, 16 GB
+
+[[grid]]
+"optim.name" = ["muon"]
+"optim.lr" = [4.8e-3]

@@ -1,0 +1,23 @@
+# Bonus 9.09B-token run of the FLOP-matched no-loop baseline on the RTX 5080, after
+# main_flop_matched.toml. The 205M models get 19.5 tokens per parameter at 4B tokens; the
+# 467M model gets 8.6 there, which favors the 205M looped model. 9.093B tokens gives the
+# 467M model the same 19.5. The train split holds 4.0B tokens, so this is 2.27 passes over
+# it. Same settings as the 4B runs, as a fresh run: the lr schedule and the dense half both
+# span the run. The file keeps its main8b name because the queue scripts launch it by path.
+base = "configs/flop_matched.toml"
+prefix = "main9b"
+
+[shared]
+max_tokens = 9_093_000_000
+snapshot_interval = 1000
+"model.dense_warmup_frac" = 0.5
+"optim.name" = "muon"
+"optim.lr" = 2.4e-3
+"optim.adamw_lr" = 4.8e-3
+"optim.index_lr" = 3e-4
+
+[gpus]
+1 = 1             # RTX 5080, 16 GB; micro_batch 2 does not fit (see main_flop_matched.toml)
+
+[[grid]]
+run_name = ["flop-matched"]

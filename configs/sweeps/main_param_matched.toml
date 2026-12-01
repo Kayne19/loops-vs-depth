@@ -1,0 +1,19 @@
+# Main 4B-token run of the parameter-matched no-loop baseline on the RTX 5080. Same optimizer
+# and dense/sparse split as main_3090.toml; see that file for where the settings come from.
+# The flop-matched baseline follows in main_flop_matched.toml once this run finishes.
+base = "configs/param_matched.toml"
+prefix = "main"
+
+[shared]
+max_tokens = 4_000_000_000
+"model.dense_warmup_frac" = 0.5
+"optim.name" = "muon"
+"optim.lr" = 2.4e-3
+"optim.adamw_lr" = 4.8e-3
+"optim.index_lr" = 3e-4
+
+[gpus]
+1 = 2             # RTX 5080, 16 GB
+
+[[grid]]
+run_name = ["param-matched"]

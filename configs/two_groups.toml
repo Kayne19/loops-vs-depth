@@ -1,0 +1,10 @@
+# Two-group recurrence: 4 dense prelude + [R1-R4] run 3 times, then [R5-R8] run 3 times + 2 dense coda.
+# Same compute as grouped.toml and the same parameters apart from two extra injection gates; only the order of the core calls differs.
+# Training settings come from the defaults in lm/config.py, shared by every config.
+#   uv run python -m lm.train configs/two_groups.toml seed=1 run_name='"two-groups-s1"'
+run_name = "two-groups"
+data_dir = "data/fineweb-edu"
+
+[model]
+name = "recurrent"
+placement = "two_groups"
